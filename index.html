@@ -164,6 +164,34 @@
   }
   footer{padding:28px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
 
+  /* MOTION */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .reveal-stagger.visible .stagger-item{opacity:1;transform:translateY(0);}
+  .stagger-item{opacity:0;transform:translateY(18px);transition:opacity .5s ease, transform .5s ease;}
+  .stagger-item:nth-child(1){transition-delay:.05s;}
+  .stagger-item:nth-child(2){transition-delay:.12s;}
+  .stagger-item:nth-child(3){transition-delay:.19s;}
+  .stagger-item:nth-child(4){transition-delay:.26s;}
+  .stagger-item:nth-child(5){transition-delay:.33s;}
+  .stagger-item:nth-child(6){transition-delay:.40s;}
+
+  .proj-card,.exp-card,.stat{transition:transform .25s ease, border-color .25s ease;}
+  .proj-card:hover,.exp-card:hover{transform:translateY(-4px);border-color:var(--teal);}
+  .stat:hover{transform:translateY(-3px);border-color:var(--teal);}
+
+  .navlinks a{position:relative;padding-bottom:4px;}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--teal);transition:width .25s ease;
+  }
+  .navlinks a.active{color:var(--ink);}
+  .navlinks a.active::after{width:100%;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal,.stagger-item{opacity:1 !important;transform:none !important;transition:none !important;}
+  }
+
   @media(max-width:760px){
     .hero-grid,.about-grid,.skill-cols,.proj-grid{grid-template-columns:1fr;}
     .hero h1{font-size:36px;}
@@ -221,16 +249,16 @@
       <div class="eyebrow">About</div>
       <h2>Grounded in statistics, built for production.</h2>
     </div>
-    <div class="about-grid">
+    <div class="about-grid reveal">
       <div>
         <p>I'm a Data Science Technology student at Universitas Airlangga (FTMM), currently on a work placement at BRI Regional Office 12 Surabaya, where I build internal asset-tracking dashboards used across branch offices.</p>
         <p>My academic work centers on time series forecasting and applied statistics — my current thesis compares ARIMA, Prophet, and LSTM models for forecasting stock return volatility across IPO and blue-chip stocks on the Indonesia Stock Exchange. Outside of coursework, I've shipped NLP pipelines for legal document extraction, spatial regression models for tourism policy, and a handful of full-stack tools.</p>
       </div>
-      <div class="stat-row">
-        <div class="stat"><div class="num">0.97</div><div class="lbl">Best model R²</div></div>
-        <div class="stat"><div class="num">0.93</div><div class="lbl">NLP F1-score</div></div>
-        <div class="stat"><div class="num">25</div><div class="lbl">Branches on dashboard</div></div>
-        <div class="stat"><div class="num">5</div><div class="lbl">Dashboards built at BRI</div></div>
+      <div class="stat-row reveal-stagger">
+        <div class="stat stagger-item"><div class="num" data-target="0.97" data-decimals="2">0</div><div class="lbl">Best model R²</div></div>
+        <div class="stat stagger-item"><div class="num" data-target="0.93" data-decimals="2">0</div><div class="lbl">NLP F1-score</div></div>
+        <div class="stat stagger-item"><div class="num" data-target="25" data-decimals="0">0</div><div class="lbl">Branches on dashboard</div></div>
+        <div class="stat stagger-item"><div class="num" data-target="5" data-decimals="0">0</div><div class="lbl">Dashboards built at BRI</div></div>
       </div>
     </div>
   </div>
@@ -242,8 +270,8 @@
       <div class="eyebrow">Toolkit</div>
       <h2>What I build with.</h2>
     </div>
-    <div class="skill-cols">
-      <div class="skill-col">
+    <div class="skill-cols reveal-stagger">
+      <div class="skill-col stagger-item">
         <h3>Languages & data</h3>
         <ul>
           <li>Python — Pandas, Scikit-learn, Selenium</li>
@@ -251,7 +279,7 @@
           <li>PHP (Laravel)</li>
         </ul>
       </div>
-      <div class="skill-col">
+      <div class="skill-col stagger-item">
         <h3>Modeling</h3>
         <ul>
           <li>Forecasting — ARIMA, Prophet, LSTM</li>
@@ -260,7 +288,7 @@
           <li>Clustering — K-Means</li>
         </ul>
       </div>
-      <div class="skill-col">
+      <div class="skill-col stagger-item">
         <h3>Delivery</h3>
         <ul>
           <li>Dash, Streamlit, Flask</li>
@@ -279,35 +307,35 @@
       <h2>Where I've been working.</h2>
     </div>
 
-    <div class="exp-card">
+    <div class="exp-card reveal">
       <div class="exp-head">
         <h3>Data Science Intern — Bank Rakyat Indonesia (Regional Office 12, Surabaya)</h3>
         <div class="when mono">2025 — Present</div>
       </div>
       <p style="color:var(--ink-soft);font-size:14.5px;margin-bottom:16px;">Designed and built five internal Dash dashboards for the regional office, each turning a manual Excel-based reporting process into a self-service, filterable web app.</p>
 
-      <div class="proj-grid" style="margin-bottom:4px;">
-        <div class="proj-card">
+      <div class="proj-grid reveal-stagger" style="margin-bottom:4px;">
+        <div class="proj-card stagger-item">
           <div class="metric">Dash · scikit-learn</div>
           <h3>O365 &amp; PAB adoption monitoring</h3>
           <p>Multi-page app tracking Microsoft 365 and PAB account adoption across branches. Includes an upload pipeline that reprocesses new monthly Excel exports on the fly, K-Means + PCA branch segmentation (Healthy / Needs attention / Critical), auto-generated narrative insights, and a styled Excel report export.</p>
         </div>
-        <div class="proj-card">
+        <div class="proj-card stagger-item">
           <div class="metric">Dash · Plotly</div>
           <h3>IT activity dashboard</h3>
           <p>Overview, per-branch, and per-officer views of daily IT support activity, with date/branch/officer/category filtering, monthly trend charts, and category breakdowns — replacing a manual daily recap sheet.</p>
         </div>
-        <div class="proj-card">
+        <div class="proj-card stagger-item">
           <div class="metric">Dash · Pandas</div>
           <h3>Asset tagging &amp; verification</h3>
           <p>Tracks laptop, PC, and printer inventory across branch offices — verification status, physical condition, holder analysis, and cross-checks against source asset records.</p>
         </div>
-        <div class="proj-card">
+        <div class="proj-card stagger-item">
           <div class="metric">scikit-learn · RandomForest</div>
           <h3>Commercial credit dashboard</h3>
           <p>Branch-level credit portfolio monitoring: a cross-validated risk-scoring model surfaces a watchlist of higher-risk accounts (explicitly framed as a prioritization aid, not an automated credit decision), alongside K-Means branch segmentation on utilization, NPL, and DPK ratios.</p>
         </div>
-        <div class="proj-card">
+        <div class="proj-card stagger-item">
           <div class="metric">Python · prototype</div>
           <h3>Asset–health check correlation</h3>
           <p>Proof-of-concept pipeline correlating per-unit asset data with IT endpoint health check results, rolling results up to branch level — built as a stepping stone toward a planned Power Apps / Power Automate / Power BI migration.</p>
@@ -320,7 +348,7 @@
       </div>
     </div>
 
-    <div class="exp-card">
+    <div class="exp-card reveal">
       <div class="exp-head">
         <h3>Freelance AI Data Evaluator — RWS / TrainAI</h3>
         <div class="when mono">Ongoing</div>
@@ -332,7 +360,7 @@
       <div style="margin-top:12px;"><span class="tag">Data annotation</span><span class="tag">Indonesian NLP</span></div>
     </div>
 
-    <div class="exp-card">
+    <div class="exp-card reveal">
       <div class="exp-head">
         <h3>Coordinator, Disciplinary Commission — SPECTA (Data Science Orientation)</h3>
         <div class="when mono">Aug – Dec 2025</div>
@@ -351,44 +379,44 @@
       <div class="eyebrow">Selected projects</div>
       <h2>A few things I've shipped.</h2>
     </div>
-    <div class="proj-grid">
+    <div class="proj-grid reveal-stagger">
 
-      <div class="proj-card">
+      <div class="proj-card stagger-item">
         <div class="metric">F1 0.93 · IndoLegalBERT</div>
         <h3>Legal document information extraction</h3>
         <p>Automated named-entity extraction across 250+ unstructured legal documents, comparing BiLSTM, CRF, and IndoBERT architectures.</p>
         <a href="https://github.com/Indrayana-creator/NLP-LEGAL-EXTRACTION" target="_blank">github ↗</a>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card stagger-item">
         <div class="metric">612 articles · BERTopic 0.82</div>
         <h3>Topic modeling of media coverage</h3>
         <p>Scraped and processed national vs. international news coverage, comparing BERTopic, NMF, LDA, and LSA to surface narrative differences.</p>
         <a href="https://github.com/Indrayana-creator/topic-modeling-media-coverage" target="_blank">github ↗</a>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card stagger-item">
         <div class="metric">R² 0.97 · World Bank API</div>
         <h3>ASEAN GDP forecasting</h3>
         <p>Modeled the relationship between internet penetration and GDP per capita growth across ASEAN countries, with time series forecasts of future trends.</p>
         <a href="https://github.com/Indrayana-creator/world-bank-gdp-analysis" target="_blank">github ↗</a>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card stagger-item">
         <div class="metric">GWR · MGWR · GWLR</div>
         <h3>Spatial analysis of Indonesian tourism</h3>
         <p>Applied geographically weighted regression to identify regional drivers of domestic tourism, supporting data-driven policy recommendations.</p>
         <a href="#contact">details on request →</a>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card stagger-item">
         <div class="metric">Laravel · RBAC</div>
         <h3>Web-based retail POS system</h3>
         <p>Full store management app with cashier interface, real-time inventory, and role-based access control, backed by a documented relational schema.</p>
         <a href="https://github.com/Indrayana-creator/web-pos-system" target="_blank">github ↗</a>
       </div>
 
-      <div class="proj-card">
+      <div class="proj-card stagger-item">
         <div class="metric">Flask · ARIMA</div>
         <h3>Financial goal prediction system</h3>
         <p>A web app that tracks income and expenditure, forecasting savings trends and goal attainment with ARIMA.</p>
@@ -401,7 +429,7 @@
 
 <section id="contact" style="border-top:none;padding-top:0;">
   <div class="wrap">
-    <div class="contact-box">
+    <div class="contact-box reveal">
       <h2>Let's talk data.</h2>
       <p>Open to data analyst and data scientist roles, freelance evaluation work, and collaborations.</p>
       <div class="contact-links">
@@ -415,5 +443,58 @@
 
 <footer>Indrayana Widhikartiko — Surabaya, Indonesia</footer>
 
+<script>
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// animated count-up for stat numbers
+const counters = document.querySelectorAll('.num[data-target]');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseFloat(el.dataset.target);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const duration = 900;
+    const start = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = target * eased;
+      el.textContent = decimals > 0 ? value.toFixed(decimals) : Math.round(value).toString();
+      if (progress < 1) requestAnimationFrame(tick);
+      else el.textContent = decimals > 0 ? target.toFixed(decimals) : target.toString();
+    }
+    requestAnimationFrame(tick);
+    counterObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => counterObserver.observe(el));
+
+// nav active-link tracking
+const navLinks = document.querySelectorAll('.navlinks a');
+const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href')));
+function updateActiveNav() {
+  let current = sections[0];
+  const scrollPos = window.scrollY + 100;
+  sections.forEach(sec => {
+    if (sec && sec.offsetTop <= scrollPos) current = sec;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + (current ? current.id : ''));
+  });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+</script>
 </body>
 </html>
