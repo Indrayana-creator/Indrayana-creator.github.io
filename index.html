@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indrayana Widhikartiko — Data Science Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14171C;
+    --ink-soft:#4A4F58;
+    --paper:#EBECE6;
+    --paper-2:#F6F6F2;
+    --card:#FFFFFF;
+    --teal:#1F5C4E;
+    --teal-deep:#123A31;
+    --teal-tint:#DCEAE3;
+    --rust:#C1562B;
+    --line:rgba(20,23,28,0.13);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--teal);
+  }
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(235,236,230,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;}
+  .brand{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;}
+  .brand span{color:var(--teal);}
+  .navlinks{display:flex;gap:28px;font-size:14px;}
+  .navlinks a{text-decoration:none;color:var(--ink-soft);transition:color .2s;}
+  .navlinks a:hover{color:var(--ink);}
+
+  /* HERO */
+  .hero{padding:96px 0 64px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;}
+  .hero h1{font-size:52px;line-height:1.08;margin:16px 0 20px;}
+  .hero h1 em{font-style:italic;color:var(--teal);}
+  .hero p.lead{font-size:17px;color:var(--ink-soft);max-width:460px;margin-bottom:28px;}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 20px;border-radius:4px;
+    font-size:14px;font-weight:500;text-decoration:none;
+    border:1px solid var(--ink);
+    transition:transform .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn.primary{background:var(--ink);color:var(--paper-2);}
+  .btn.ghost{background:transparent;color:var(--ink);}
+
+  .chart-panel{
+    background:var(--teal-deep);
+    border-radius:6px;
+    padding:28px 24px 20px;
+    position:relative;
+  }
+  .chart-panel .panel-label{
+    display:flex;justify-content:space-between;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;letter-spacing:0.08em;
+    color:#7FA99A;text-transform:uppercase;margin-bottom:14px;
+  }
+  .chart-panel svg{width:100%;height:auto;display:block;}
+  .legend{display:flex;gap:18px;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#B9CFC7;flex-wrap:wrap;}
+  .legend span.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;}
+
+  path.line{
+    fill:none;stroke-width:2;
+    stroke-dasharray:600;stroke-dashoffset:600;
+    animation:draw 2.2s ease forwards;
+  }
+  .l1{animation-delay:.1s;}
+  .l2{animation-delay:.5s;}
+  .l3{animation-delay:.9s;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){
+    path.line{animation:none;stroke-dashoffset:0;}
+  }
+
+  /* SECTIONS */
+  section{padding:72px 0;border-top:1px solid var(--line);}
+  .section-head{margin-bottom:36px;}
+  .section-head h2{font-size:28px;margin-top:8px;}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .about-grid p{color:var(--ink-soft);margin-bottom:16px;}
+  .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px;}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:26px;color:var(--teal);}
+  .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* SKILLS */
+  .skill-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .skill-col h3{font-size:15px;font-family:'JetBrains Mono',monospace;font-weight:500;color:var(--teal);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;}
+  .skill-col ul{list-style:none;}
+  .skill-col li{font-size:14px;color:var(--ink-soft);padding:6px 0;border-bottom:1px dashed var(--line);}
+
+  /* EXPERIENCE */
+  .exp-card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:24px 26px;margin-bottom:16px;
+  }
+  .exp-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .exp-head h3{font-size:18px;}
+  .exp-head .when{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
+  .exp-card ul{padding-left:18px;color:var(--ink-soft);font-size:14.5px;}
+  .exp-card li{margin-bottom:6px;}
+  .tag{
+    display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;
+    background:var(--teal-tint);color:var(--teal-deep);padding:3px 8px;border-radius:3px;
+    margin:2px 6px 0 0;
+  }
+  .note{
+    margin-top:14px;padding:10px 14px;background:var(--paper-2);border-left:2px solid var(--rust);
+    font-size:13px;color:var(--ink-soft);border-radius:0 4px 4px 0;
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .proj-card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:22px 24px;display:flex;flex-direction:column;height:100%;
+  }
+  .proj-card .metric{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);margin-bottom:8px;}
+  .proj-card h3{font-size:17px;margin-bottom:8px;}
+  .proj-card p{font-size:14px;color:var(--ink-soft);flex-grow:1;margin-bottom:14px;}
+  .proj-card a{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink);align-self:flex-start;}
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--teal-deep);color:#fff;border-radius:8px;padding:48px 40px;text-align:center;
+  }
+  .contact-box h2{color:#fff;font-size:30px;margin-bottom:12px;}
+  .contact-box p{color:#B9CFC7;margin-bottom:24px;}
+  .contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+  .contact-links a{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:#fff;
+    border:1px solid rgba(255,255,255,0.3);padding:10px 18px;border-radius:4px;text-decoration:none;
+  }
+  footer{padding:28px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);}
+
+  @media(max-width:760px){
+    .hero-grid,.about-grid,.skill-cols,.proj-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">indrayana<span>.</span>ds</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Data Science Technology — Universitas Airlangga</div>
+      <h1>Turning messy data into <em>models that hold up</em>.</h1>
+      <p class="lead">Indrayana Widhikartiko — building forecasting models, NLP pipelines, and internal dashboards. Currently interning at Bank Rakyat Indonesia, Regional Office 12 Surabaya.</p>
+      <div class="btnrow">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="chart-panel">
+      <div class="panel-label"><span>forecast_bench.svg</span><span>return_series</span></div>
+      <svg viewBox="0 0 400 180" preserveAspectRatio="none">
+        <line x1="0" y1="45" x2="400" y2="45" stroke="#2B5B4F" stroke-width="1"/>
+        <line x1="0" y1="90" x2="400" y2="90" stroke="#2B5B4F" stroke-width="1"/>
+        <line x1="0" y1="135" x2="400" y2="135" stroke="#2B5B4F" stroke-width="1"/>
+        <path class="line l1" d="M0,120 C40,90 80,140 120,100 C160,60 200,110 240,80 C280,50 320,90 400,55" stroke="#5DCAA5"/>
+        <path class="line l2" d="M0,100 C40,130 80,80 120,130 C160,150 200,70 240,120 C280,140 320,60 400,100" stroke="#C1562B"/>
+        <path class="line l3" d="M0,140 C40,100 80,120 120,60 C160,30 200,90 240,40 C280,20 320,70 400,30" stroke="#B9CFC7"/>
+      </svg>
+      <div class="legend">
+        <div><span class="dot" style="background:#5DCAA5"></span>Prophet</div>
+        <div><span class="dot" style="background:#C1562B"></span>LSTM</div>
+        <div><span class="dot" style="background:#B9CFC7"></span>ARIMA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">About</div>
+      <h2>Grounded in statistics, built for production.</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Data Science Technology student at Universitas Airlangga (FTMM), currently on a work placement at BRI Regional Office 12 Surabaya, where I build internal asset-tracking dashboards used across branch offices.</p>
+        <p>My academic work centers on time series forecasting and applied statistics — my current thesis compares ARIMA, Prophet, and LSTM models for forecasting stock return volatility across IPO and blue-chip stocks on the Indonesia Stock Exchange. Outside of coursework, I've shipped NLP pipelines for legal document extraction, spatial regression models for tourism policy, and a handful of full-stack tools.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num">0.97</div><div class="lbl">Best model R²</div></div>
+        <div class="stat"><div class="num">0.93</div><div class="lbl">NLP F1-score</div></div>
+        <div class="stat"><div class="num">25</div><div class="lbl">Branches on dashboard</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">Dashboards built at BRI</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Toolkit</div>
+      <h2>What I build with.</h2>
+    </div>
+    <div class="skill-cols">
+      <div class="skill-col">
+        <h3>Languages & data</h3>
+        <ul>
+          <li>Python — Pandas, Scikit-learn, Selenium</li>
+          <li>R, SQL (PostgreSQL, MySQL)</li>
+          <li>PHP (Laravel)</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Modeling</h3>
+        <ul>
+          <li>Forecasting — ARIMA, Prophet, LSTM</li>
+          <li>NLP — IndoBERT, BiLSTM, CRF, topic modeling</li>
+          <li>Spatial — GWR, MGWR, GWLR</li>
+          <li>Clustering — K-Means</li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Delivery</h3>
+        <ul>
+          <li>Dash, Streamlit, Flask</li>
+          <li>Tableau, Excel (advanced)</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Experience</div>
+      <h2>Where I've been working.</h2>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <h3>Data Science Intern — Bank Rakyat Indonesia (Regional Office 12, Surabaya)</h3>
+        <div class="when mono">2025 — Present</div>
+      </div>
+      <p style="color:var(--ink-soft);font-size:14.5px;margin-bottom:16px;">Designed and built five internal Dash dashboards for the regional office, each turning a manual Excel-based reporting process into a self-service, filterable web app.</p>
+
+      <div class="proj-grid" style="margin-bottom:4px;">
+        <div class="proj-card">
+          <div class="metric">Dash · scikit-learn</div>
+          <h3>O365 &amp; PAB adoption monitoring</h3>
+          <p>Multi-page app tracking Microsoft 365 and PAB account adoption across branches. Includes an upload pipeline that reprocesses new monthly Excel exports on the fly, K-Means + PCA branch segmentation (Healthy / Needs attention / Critical), auto-generated narrative insights, and a styled Excel report export.</p>
+        </div>
+        <div class="proj-card">
+          <div class="metric">Dash · Plotly</div>
+          <h3>IT activity dashboard</h3>
+          <p>Overview, per-branch, and per-officer views of daily IT support activity, with date/branch/officer/category filtering, monthly trend charts, and category breakdowns — replacing a manual daily recap sheet.</p>
+        </div>
+        <div class="proj-card">
+          <div class="metric">Dash · Pandas</div>
+          <h3>Asset tagging &amp; verification</h3>
+          <p>Tracks laptop, PC, and printer inventory across branch offices — verification status, physical condition, holder analysis, and cross-checks against source asset records.</p>
+        </div>
+        <div class="proj-card">
+          <div class="metric">scikit-learn · RandomForest</div>
+          <h3>Commercial credit dashboard</h3>
+          <p>Branch-level credit portfolio monitoring: a cross-validated risk-scoring model surfaces a watchlist of higher-risk accounts (explicitly framed as a prioritization aid, not an automated credit decision), alongside K-Means branch segmentation on utilization, NPL, and DPK ratios.</p>
+        </div>
+        <div class="proj-card">
+          <div class="metric">Python · prototype</div>
+          <h3>Asset–health check correlation</h3>
+          <p>Proof-of-concept pipeline correlating per-unit asset data with IT endpoint health check results, rolling results up to branch level — built as a stepping stone toward a planned Power Apps / Power Automate / Power BI migration.</p>
+        </div>
+      </div>
+
+      <div class="note">Screens and specific figures aren't shown here, as the underlying data is internal to the bank.</div>
+      <div style="margin-top:12px;">
+        <span class="tag">Dash</span><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">scikit-learn</span><span class="tag">PDF/Excel automation</span>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <h3>Freelance AI Data Evaluator — RWS / TrainAI</h3>
+        <div class="when mono">Ongoing</div>
+      </div>
+      <ul>
+        <li>Evaluated non-personalized vs. personalized Google Maps responses in Indonesian across 30 queries for the AskMaps project.</li>
+        <li>Delivered structured written evaluations following strict natural-language quality guidelines.</li>
+      </ul>
+      <div style="margin-top:12px;"><span class="tag">Data annotation</span><span class="tag">Indonesian NLP</span></div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-head">
+        <h3>Coordinator, Disciplinary Commission — SPECTA (Data Science Orientation)</h3>
+        <div class="when mono">Aug – Dec 2025</div>
+      </div>
+      <ul>
+        <li>Led disciplinary oversight for a semester-long orientation program for incoming Data Science students.</li>
+        <li>Developed and enforced a code of conduct; resolved conflicts under time pressure.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Selected projects</div>
+      <h2>A few things I've shipped.</h2>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card">
+        <div class="metric">F1 0.93 · IndoLegalBERT</div>
+        <h3>Legal document information extraction</h3>
+        <p>Automated named-entity extraction across 250+ unstructured legal documents, comparing BiLSTM, CRF, and IndoBERT architectures.</p>
+        <a href="https://github.com/Indrayana-creator/NLP-LEGAL-EXTRACTION" target="_blank">github ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="metric">612 articles · BERTopic 0.82</div>
+        <h3>Topic modeling of media coverage</h3>
+        <p>Scraped and processed national vs. international news coverage, comparing BERTopic, NMF, LDA, and LSA to surface narrative differences.</p>
+        <a href="https://github.com/Indrayana-creator/topic-modeling-media-coverage" target="_blank">github ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="metric">R² 0.97 · World Bank API</div>
+        <h3>ASEAN GDP forecasting</h3>
+        <p>Modeled the relationship between internet penetration and GDP per capita growth across ASEAN countries, with time series forecasts of future trends.</p>
+        <a href="https://github.com/Indrayana-creator/world-bank-gdp-analysis" target="_blank">github ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="metric">GWR · MGWR · GWLR</div>
+        <h3>Spatial analysis of Indonesian tourism</h3>
+        <p>Applied geographically weighted regression to identify regional drivers of domestic tourism, supporting data-driven policy recommendations.</p>
+        <a href="#contact">details on request →</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="metric">Laravel · RBAC</div>
+        <h3>Web-based retail POS system</h3>
+        <p>Full store management app with cashier interface, real-time inventory, and role-based access control, backed by a documented relational schema.</p>
+        <a href="https://github.com/Indrayana-creator/web-pos-system" target="_blank">github ↗</a>
+      </div>
+
+      <div class="proj-card">
+        <div class="metric">Flask · ARIMA</div>
+        <h3>Financial goal prediction system</h3>
+        <p>A web app that tracks income and expenditure, forecasting savings trends and goal attainment with ARIMA.</p>
+        <a href="https://github.com/Indrayana-creator/financial-goal-prediction-arima" target="_blank">github ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-top:none;padding-top:0;">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Let's talk data.</h2>
+      <p>Open to data analyst and data scientist roles, freelance evaluation work, and collaborations.</p>
+      <div class="contact-links">
+        <a href="mailto:Indrayanawidhi24@gmail.com">Indrayanawidhi24@gmail.com</a>
+        <a href="https://linkedin.com/in/indrayana-widhikartiko" target="_blank">LinkedIn ↗</a>
+        <a href="https://github.com/Indrayana-creator" target="_blank">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Indrayana Widhikartiko — Surabaya, Indonesia</footer>
+
+</body>
+</html>
