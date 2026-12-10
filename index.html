@@ -353,6 +353,23 @@ body.pm-lock{overflow:hidden;}
 .stat .lbl{color:#B9DCCF;margin-top:6px;}
 .stat:hover{box-shadow:0 12px 28px rgba(18,58,49,.22);border-color:transparent;}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr;}.about-photo{max-width:340px;margin:0 auto 26px;}.about-photo::before{inset:10px -10px -10px 10px;}}
+
+/* TOOLKIT v2 */
+.tk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.tk{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .25s,box-shadow .25s;}
+.tk:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(18,58,49,.16);}
+.tk-hd{background:linear-gradient(135deg,var(--teal-deep),var(--teal));color:#fff;padding:22px 26px;display:flex;align-items:baseline;gap:14px;position:relative;overflow:hidden;}
+.tk-hd::after{content:"";position:absolute;right:-30px;top:-40px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.09);}
+.tk-n{font-family:'JetBrains Mono',monospace;font-size:13px;color:#7FC4AE;}
+.tk-hd h3{font-family:'Fraunces',serif;font-size:clamp(22px,2vw,28px);font-weight:500;color:#fff;margin:0;text-transform:none;letter-spacing:-.01em;}
+.tk-body{padding:8px 26px 22px;}
+.tk-row{padding:14px 0;border-bottom:1px dashed var(--line);}
+.tk-row:last-child{border-bottom:0;}
+.tk-lab{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--rust);margin-bottom:9px;font-weight:500;}
+.tk-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.tk-chips span{font-size:15px;font-weight:600;color:var(--teal-deep);background:var(--teal-tint);border-radius:8px;padding:6px 13px;transition:background .2s,color .2s,transform .2s;}
+.tk-chips span:hover{background:var(--teal-deep);color:#fff;transform:translateY(-2px);}
+@media(max-width:1000px){.tk-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -429,33 +446,10 @@ body.pm-lock{overflow:hidden;}
       <div class="eyebrow">Toolkit</div>
       <h2>What I build with.</h2>
     </div>
-    <div class="skill-cols reveal-stagger">
-      <div class="skill-col stagger-item">
-        <h3>Languages and data</h3>
-        <ul>
-          <li>Python: Pandas, Scikit-learn, Dash</li>
-          <li>SQL: PostgreSQL, MySQL</li>
-          <li>R, PHP (Laravel)</li>
-        </ul>
-      </div>
-      <div class="skill-col stagger-item">
-        <h3>Modeling</h3>
-        <ul>
-          <li>Forecasting: ARIMAX, Prophet, LSTM</li>
-          <li>NLP: IndoBERT, BiLSTM, CRF, topic modeling</li>
-          <li>RAG: BM25, dense retrieval, reranking, Gemini</li>
-          <li>Random Forest, K-Means clustering</li>
-        </ul>
-      </div>
-      <div class="skill-col stagger-item">
-        <h3>Delivery</h3>
-        <ul>
-          <li>ETL with Apache NiFi, Docker</li>
-          <li>Dashboards: Dash, Tableau, Excel</li>
-          <li>Automated Excel and PDF reporting</li>
-          <li>Git and GitHub</li>
-        </ul>
-      </div>
+    <div class="tk-grid reveal-stagger">
+      <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">01</span><h3>Languages and data</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Python</div><div class="tk-chips"><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Dash</span><span>Streamlit</span></div></div><div class="tk-row"><div class="tk-lab">SQL</div><div class="tk-chips"><span>PostgreSQL</span><span>MySQL</span></div></div><div class="tk-row"><div class="tk-lab">Also</div><div class="tk-chips"><span>R</span><span>PHP (Laravel)</span></div></div></div></div>
+      <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">02</span><h3>Modeling</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Forecasting</div><div class="tk-chips"><span>ARIMAX</span><span>Prophet</span><span>LSTM</span></div></div><div class="tk-row"><div class="tk-lab">NLP</div><div class="tk-chips"><span>IndoBERT</span><span>BiLSTM</span><span>CRF</span><span>Topic modeling</span></div></div><div class="tk-row"><div class="tk-lab">RAG</div><div class="tk-chips"><span>BM25</span><span>Dense retrieval</span><span>Reranking</span><span>Gemini</span></div></div><div class="tk-row"><div class="tk-lab">Machine learning</div><div class="tk-chips"><span>Random Forest</span><span>K-Means</span></div></div></div></div>
+      <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">03</span><h3>Delivery</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Data engineering</div><div class="tk-chips"><span>Apache NiFi</span><span>Docker</span></div></div><div class="tk-row"><div class="tk-lab">Dashboards</div><div class="tk-chips"><span>Dash</span><span>Plotly</span><span>Tableau</span><span>Excel</span></div></div><div class="tk-row"><div class="tk-lab">Reporting</div><div class="tk-chips"><span>Excel and PDF automation</span></div></div><div class="tk-row"><div class="tk-lab">Workflow</div><div class="tk-chips"><span>Git</span><span>GitHub</span></div></div></div></div>
     </div>
   </div>
 </section>
