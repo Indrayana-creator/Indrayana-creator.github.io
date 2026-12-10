@@ -328,6 +328,15 @@ body.pm-lock{overflow:hidden;}
 #briGrid{grid-template-columns:1fr 1fr;}
 @media(min-width:1500px){#briGrid{grid-template-columns:repeat(4,1fr);}}
 @media(max-width:760px){#briGrid{grid-template-columns:1fr;}}
+
+/* EXPERIENCE: less plain */
+.exp-card{border-left:5px solid var(--teal);background:linear-gradient(180deg,#fff 0%,var(--teal-tint) 220%);position:relative;}
+.exp-card:first-of-type{background:linear-gradient(135deg,var(--teal-tint) 0%,#fff 55%);}
+.exp-head h3{font-size:clamp(20px,1.9vw,26px);color:var(--teal-deep);}
+.exp-head .when{background:var(--teal-deep);color:#fff;border-radius:999px;padding:5px 14px;font-size:12px;}
+.exp-card .tag{display:inline-block;background:var(--teal-tint);color:var(--teal-deep);border-radius:999px;padding:4px 12px;margin:0 6px 6px 0;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.exp-card li::marker{color:var(--teal);}
+.exp-card .note{background:#FFF4EC;border-left:3px solid var(--rust);border-radius:6px;padding:10px 14px;}
 </style>
 </head>
 <body>
