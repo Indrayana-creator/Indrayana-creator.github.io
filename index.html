@@ -377,6 +377,12 @@ section{padding:56px 0;}
 .tk-body{padding:4px 26px 18px;}
 .tk-row{padding:12px 0;}
 @media(min-width:1000px){.tk{display:flex;flex-direction:column;}.tk-body{flex:1;}}
+
+/* toolkit: robust on any laptop width */
+.tk-body{display:flex;flex-direction:column;}
+.tk-row{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;}
+@media(max-width:1700px){.tk-chips{gap:6px;}.tk-chips span{font-size:14px;padding:5px 11px;}.tk-body{padding:2px 22px 14px;}.tk-hd{padding:18px 22px;}}
+@media(max-width:1300px){.tk-chips span{font-size:13.5px;padding:5px 10px;}.tk-lab{font-size:11px;}}
 </style>
 </head>
 <body>
@@ -454,7 +460,7 @@ section{padding:56px 0;}
       <h2>What I build with.</h2>
     </div>
     <div class="tk-grid reveal-stagger">
-      <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">01</span><h3>Languages and data</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Python</div><div class="tk-chips"><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>Dash</span><span>Streamlit</span></div></div><div class="tk-row"><div class="tk-lab">SQL</div><div class="tk-chips"><span>PostgreSQL</span><span>MySQL</span></div></div><div class="tk-row"><div class="tk-lab">Analysis</div><div class="tk-chips"><span>Exploratory data analysis</span><span>Statistical testing</span><span>OLS regression</span></div></div><div class="tk-row"><div class="tk-lab">Also</div><div class="tk-chips"><span>R</span><span>PHP (Laravel)</span></div></div></div></div>
+      <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">01</span><h3>Languages and data</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Python</div><div class="tk-chips"><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span></div></div><div class="tk-row"><div class="tk-lab">Python apps</div><div class="tk-chips"><span>Dash</span><span>Streamlit</span></div></div><div class="tk-row"><div class="tk-lab">SQL</div><div class="tk-chips"><span>PostgreSQL</span><span>MySQL</span></div></div><div class="tk-row"><div class="tk-lab">Analysis</div><div class="tk-chips"><span>Exploratory data analysis</span><span>Statistical testing</span><span>OLS regression</span></div></div><div class="tk-row"><div class="tk-lab">Also</div><div class="tk-chips"><span>R</span><span>PHP (Laravel)</span></div></div></div></div>
       <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">02</span><h3>Modeling</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Forecasting</div><div class="tk-chips"><span>ARIMAX</span><span>Prophet</span><span>LSTM</span></div></div><div class="tk-row"><div class="tk-lab">NLP</div><div class="tk-chips"><span>IndoBERT</span><span>BiLSTM</span><span>CRF</span><span>Topic modeling</span></div></div><div class="tk-row"><div class="tk-lab">RAG</div><div class="tk-chips"><span>BM25</span><span>Dense retrieval</span><span>Reranking</span><span>Gemini</span></div></div><div class="tk-row"><div class="tk-lab">Machine learning</div><div class="tk-chips"><span>Random Forest</span><span>K-Means</span></div></div><div class="tk-row"><div class="tk-lab">Evaluation</div><div class="tk-chips"><span>Diebold-Mariano</span><span>Friedman test</span><span>Wilcoxon test</span></div></div></div></div>
       <div class="tk stagger-item"><div class="tk-hd"><span class="tk-n">03</span><h3>Delivery</h3></div><div class="tk-body"><div class="tk-row"><div class="tk-lab">Data engineering</div><div class="tk-chips"><span>Apache NiFi</span><span>Docker</span></div></div><div class="tk-row"><div class="tk-lab">Dashboards</div><div class="tk-chips"><span>Dash</span><span>Plotly</span><span>Tableau</span><span>Excel</span></div></div><div class="tk-row"><div class="tk-lab">Reporting</div><div class="tk-chips"><span>Excel and PDF automation</span></div></div><div class="tk-row"><div class="tk-lab">Workflow</div><div class="tk-chips"><span>Git</span><span>GitHub</span></div></div><div class="tk-row"><div class="tk-lab">Web apps</div><div class="tk-chips"><span>Laravel</span><span>Tailwind CSS</span><span>Alpine.js</span></div></div></div></div>
     </div>
