@@ -214,6 +214,30 @@
     .navlinks{gap:14px;font-size:13px;} .brand{display:none;} nav .wrap{justify-content:center;}
   }
 
+
+/* WIDE SCREEN: use the full width */
+.wrap{max-width:1760px;padding:0 clamp(24px,5vw,96px);}
+@media(min-width:1000px){
+  html{font-size:17px;}
+  .hero{min-height:calc(100vh - 64px);display:flex;align-items:center;padding:56px 0;}
+  .hero .wrap{width:100%;}
+  .hero-grid{gap:72px;grid-template-columns:1.15fr 1fr;}
+  .hero h1{font-size:clamp(52px,5.4vw,92px);}
+  .hero p.lead{font-size:clamp(17px,1.35vw,21px);max-width:620px;}
+  .about-grid{grid-template-columns:clamp(220px,19vw,320px) 1fr 1fr;gap:clamp(32px,3vw,56px);}
+  .stat .num{font-size:clamp(26px,2.4vw,38px);}
+  .stat{padding:20px 22px;}
+  .skill-cols{gap:40px;}
+  .skill-col li{font-size:15px;}
+  .exp-card ul{font-size:15.5px;}
+  .exp-head h3{font-size:21px;}
+  .section-head h2,section h2{font-size:clamp(30px,2.8vw,44px);}
+}
+@media(min-width:1280px){
+  .proj-grid{grid-template-columns:repeat(3,1fr);gap:24px;}
+  .proj-card h3{font-size:19px;}
+  .proj-card p{font-size:15px;}
+}
 /* PROJECT DETAIL MODAL */
 .proj-card{cursor:pointer;}
 .proj-card .more{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);margin-top:auto;display:flex;gap:6px;align-items:center;}
