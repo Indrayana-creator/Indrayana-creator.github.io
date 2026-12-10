@@ -238,6 +238,32 @@
   .proj-card h3{font-size:19px;}
   .proj-card p{font-size:15px;}
 }
+
+/* PROJECT CARDS v2 */
+.proj-hint{display:flex;align-items:center;gap:10px;margin:-8px 0 28px;font-size:15px;color:var(--ink-soft);}
+.proj-hint .pulse{width:10px;height:10px;border-radius:50%;background:var(--rust);position:relative;flex:0 0 auto;}
+.proj-hint .pulse::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--rust);animation:pulse 1.8s ease-out infinite;}
+@keyframes pulse{from{transform:scale(.5);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.proj-card.v2{padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:14px;background:#fff;}
+.proj-card.v2 .vis{background:linear-gradient(135deg,var(--teal-deep),var(--teal));color:#fff;padding:22px 24px 18px;position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;transition:filter .25s;}
+.proj-card.v2 .vis::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.16),transparent 55%);pointer-events:none;}
+.proj-card.v2 .big{font-family:'Fraunces',serif;font-size:clamp(34px,3vw,46px);line-height:1;letter-spacing:-.02em;}
+.proj-card.v2 .bigcap{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#B9DCCF;margin-top:6px;}
+.proj-card.v2 .mini{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:14px;}
+.proj-card.v2 .mini i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10.5px;background:rgba(255,255,255,.14);border-radius:999px;padding:2px 8px;color:#E6F3EE;white-space:nowrap;}
+.proj-card.v2 .mini b{font-weight:400;color:#7FC4AE;font-size:11px;}
+.proj-card.v2 .plus{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;transition:transform .3s,background .3s;}
+.proj-card.v2:hover .plus{transform:rotate(90deg);background:var(--rust);}
+.proj-card.v2 .body{padding:20px 24px 22px;display:flex;flex-direction:column;flex-grow:1;}
+.proj-card.v2 .ptag{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--teal);margin-bottom:6px;}
+.proj-card.v2 h3{font-size:19px;line-height:1.25;margin-bottom:8px;}
+.proj-card.v2 p{font-size:14.5px;color:var(--ink-soft);flex-grow:1;margin-bottom:16px;}
+.proj-card.v2 .btn{align-self:flex-start;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--teal-deep);background:var(--teal-tint);border-radius:999px;padding:8px 16px;display:inline-flex;gap:8px;align-items:center;transition:background .25s,color .25s;}
+.proj-card.v2 .btn::after{content:"→";transition:transform .25s;}
+.proj-card.v2:hover .btn{background:var(--teal-deep);color:#fff;}
+.proj-card.v2:hover .btn::after{transform:translateX(4px);}
+.proj-card.v2:hover{box-shadow:0 14px 34px rgba(18,58,49,.18);}
+.proj-card.v2:focus-visible{outline:3px solid var(--rust);outline-offset:3px;}
 /* PROJECT DETAIL MODAL */
 .proj-card{cursor:pointer;}
 .proj-card .more{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal);margin-top:auto;display:flex;gap:6px;align-items:center;}
@@ -471,72 +497,8 @@ body.pm-lock{overflow:hidden;}
       <div class="eyebrow">Selected projects</div>
       <h2>A few things I've shipped.</h2>
     </div>
-    <div class="proj-grid reveal-stagger">
-      <div class="proj-card stagger-item" data-id="thesis">
-        <div class="metric">ARIMAX · LSTM · Prophet</div>
-        <h3>Stock return forecasting (thesis)</h3>
-        <p>Comparing three forecasting models on log-returns of Indonesia Stock Exchange stocks across sectors, with Diebold-Mariano and Friedman tests for accuracy comparison. In progress, defense planned for early 2027.</p>
-        
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="rag">
-        <div class="metric">RAG · Gemini · Streamlit</div>
-        <h3>Graph-based query expansion for Indonesian Islamic Q&A</h3>
-        <p>Full RAG pipeline over 6,117 documents: BM25, dense, and hybrid retrieval, cross-encoder reranking, and citation-grounded generation with abstention. Grounded prompting raised cited sentences from 9% to 85%, and multilingual dense retrieval lifted paraphrased-query MRR@10 from 0.335 to 0.531. Group course project where I designed and implemented the full codebase, including the Streamlit prototype.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="nifi">
-        <div class="metric">Apache NiFi · Docker</div>
-        <h3>Multi-database ETL pipeline</h3>
-        <p>End-to-end pipelines from Oracle XE to PostgreSQL/Greenplum with full load, incremental load, and near real-time ingestion, plus validation and schema mapping. Containerized with Docker.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="legal">
-        <div class="metric">F1 0.93 · IndoLegalBERT</div>
-        <h3>Legal document information extraction</h3>
-        <p>Named-entity extraction across 250+ unstructured legal documents, comparing BiLSTM, CRF, and IndoBERT.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="topic">
-        <div class="metric">BERTopic coherence 0.82</div>
-        <h3>Topic modeling of media coverage</h3>
-        <p>612 scraped news articles analyzed with BERTopic, NMF, LDA, and LSA to compare national and international narratives.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="spatial">
-        <div class="metric">GWR · MGWR · GWLR</div>
-        <h3>Spatial analysis of Indonesian tourism</h3>
-        <p>Geographically weighted regression to identify regional drivers of domestic tourism, written in R.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="gdp">
-        <div class="metric">R² 0.97 · World Bank API</div>
-        <h3>ASEAN GDP forecasting</h3>
-        <p>Modeled internet penetration against GDP per capita growth across ASEAN countries, with time series forecasts.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="pos">
-        <div class="metric">Laravel · RBAC</div>
-        <h3>Web-based retail POS system</h3>
-        <p>Store management app with cashier interface, real-time inventory, and role-based access control.</p>
-        <div class="more">See details</div>
-      </div>
-
-      <div class="proj-card stagger-item" data-id="fin">
-        <div class="metric">Flask · ARIMA</div>
-        <h3>Financial goal prediction system</h3>
-        <p>Income and expense tracker that forecasts savings trends and goal attainment with ARIMA.</p>
-        <div class="more">See details</div>
-      </div>
-
-    </div>
+    <p class="proj-hint"><span class="pulse"></span><span>Click any project to see how it works, what I built, and the numbers behind it.</span></p>
+    <div class="proj-grid reveal-stagger" id="projGrid"></div>
   </div>
 </section>
 
@@ -568,7 +530,7 @@ const revealObserver = new IntersectionObserver((entries) => {
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.04 });
 revealEls.forEach(el => revealObserver.observe(el));
 
 // animated count-up for stat numbers
@@ -698,6 +660,28 @@ function openProj(id){
 function closeProj(){document.getElementById('pm-back').classList.remove('open');document.body.classList.remove('pm-lock');}
 document.getElementById('pm-back').addEventListener('click',e=>{if(e.target.id==='pm-back')closeProj();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProj();});
+
+const CARD={
+thesis:["3 × 3","models × sectors","Which forecasting model really wins on the Indonesia Stock Exchange? Tested with proper statistical significance tests."],
+rag:["9% → 85%","cited sentences","A Q&A system over 6,117 documents that cites its sources and says no when it cannot answer."],
+nifi:["3","ingestion strategies","Moves data from Oracle to PostgreSQL and Greenplum with full, incremental, and near real-time loads."],
+legal:["0.93","F1-score","Reads 250+ legal documents and pulls out structured information automatically."],
+topic:["612","articles analyzed","How national and international media tell the same story differently, found with four topic models."],
+spatial:["3","spatial models","Why tourism differs across Indonesian regions, using geographically weighted regression in R."],
+gdp:["0.97","R² (up to)","Does internet access go together with economic growth? Tested across ASEAN countries."],
+pos:["RBAC","role-based access","A store system with a cashier screen, live stock, and permissions per role."],
+fin:["ARIMA","goal forecasting","Tracks income and expenses, then predicts whether you will reach your savings goal."]
+};
+(function(){
+  const g=document.getElementById('projGrid'); if(!g) return;
+  g.innerHTML=Object.keys(PROJECTS).map(id=>{
+    const p=PROJECTS[id], c=CARD[id];
+    const mini=p.flow.slice(0,4).map(f=>'<i>'+f[0]+'</i>').join('<b>→</b>');
+    return '<div class="proj-card v2 stagger-item" data-id="'+id+'" role="button" aria-label="Open details: '+p.title+'">'
+     +'<div class="vis"><span class="plus">+</span><div><div class="big">'+c[0]+'</div><div class="bigcap">'+c[1]+'</div></div><div class="mini">'+mini+'</div></div>'
+     +'<div class="body"><div class="ptag">'+p.tag+'</div><h3>'+p.title+'</h3><p>'+c[2]+'</p><span class="btn">See how it works</span></div></div>';
+  }).join('');
+})();
 document.querySelectorAll('.proj-card[data-id]').forEach(c=>{c.addEventListener('click',e=>{if(e.target.closest('a'))return;openProj(c.dataset.id);});c.tabIndex=0;c.addEventListener('keydown',e=>{if(e.key==='Enter')openProj(c.dataset.id);});});
 </script>
 </body>
